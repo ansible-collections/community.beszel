@@ -1,0 +1,3 @@
+---
+bugfixes:
+  - Ensure the Beszel agent user has an explicit primary system group, configurable with the new ``agent_user_group`` variable. It defaults to ``agent_user``; ``agent_user_groups`` continues to configure supplementary group memberships. The installed binary uses the configured group as well.
