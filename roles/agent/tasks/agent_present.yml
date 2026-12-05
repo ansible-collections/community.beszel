@@ -22,6 +22,12 @@
       Each entry in agent_gpus must have both 'path' and 'type' keys.
       Example: { path: /dev/nvidia0, type: nvidia }
 
+- name: agent_present | Create primary group for the Beszel binary agent
+  ansible.builtin.group:
+    name: "{{ agent_user_group }}"
+    system: true
+    state: present
+
 - name: agent_present | Download and install Beszel binary agent from GitHub
   when: not agent_airgap
   block:
@@ -58,6 +64,7 @@
       ansible.builtin.unarchive:
         src: /tmp/beszel-agent.tar.gz
         dest: "{{ agent_install_dir }}"
+        group: "{{ agent_user_group }}"
         mode: u=rwx,g=rx,o=rx
         remote_src: true
 
@@ -69,12 +76,14 @@
       ansible.builtin.copy:
         src: beszel-agent
         dest: "{{ agent_install_dir }}/beszel-agent"
+        group: "{{ agent_user_group }}"
         mode: u=rwx,g=rx,o=rx
 
 - name: agent_present | Create user for the Beszel binary agent
   ansible.builtin.user:
     name: "{{ agent_user }}"
     uid: "{{ agent_uid | default(omit) }}"
+    group: "{{ agent_user_group }}"
     shell: /sbin/nologin
     system: true
     create_home: false

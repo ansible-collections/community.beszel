@@ -64,6 +64,16 @@ agent_user: beszel
 Name of the user to create and run the Beszel binary agent as.
 
 ```yaml
+agent_user_group: "{{ agent_user }}"
+```
+
+Primary group for the Beszel binary agent user. The role creates a system group with this name. Defaults to the value of `agent_user`. To configure a different primary group:
+
+```yaml
+agent_user_group: monitoring
+```
+
+```yaml
 # agent_uid: 1001
 ```
 
@@ -205,7 +215,7 @@ agent_user_groups:
 > [!WARNING]
 > Adding the agent user to the `docker` group grants effective root access on the host and defeats the systemd sandboxing configured by this role. Use `agent_docker_host` with a socket proxy instead. See [issue #28](https://github.com/ansible-collections/community.beszel/issues/28) for context.
 
-Additional OS groups to add the Beszel binary agent user to. Defaults to an empty list (no supplementary groups). If you previously relied on automatic `docker` group membership (which was removed in favour of this variable), you can restore that behaviour by setting `agent_user_groups: [docker]`, but it is strongly discouraged.
+Additional OS groups to add the Beszel binary agent user to as supplementary groups. The user's primary group is set by `agent_user_group`. Defaults to an empty list (no supplementary groups). If you previously relied on automatic `docker` group membership (which was removed in favour of this variable), you can restore that behaviour by setting `agent_user_groups: [docker]`, but it is strongly discouraged.
 
 ```yaml
 agent_docker_host: ""
