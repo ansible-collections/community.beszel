@@ -23,16 +23,6 @@
         that: agent_primary_group.stdout == 'beszel-primary'
         fail_msg: "Expected beszel-primary to be the Beszel binary agent user's primary group, got {{ agent_primary_group.stdout }}."
 
-    - name: Verify | Get Beszel binary agent systemd service user
-      ansible.builtin.command: systemctl show --property=User --value beszel-agent
-      register: agent_service_user
-      changed_when: false
-
-    - name: Verify | Assert the service runs as the configured user
-      ansible.builtin.assert:
-        that: agent_service_user.stdout == 'beszel-custom'
-        fail_msg: "Expected the Beszel binary agent service to run as beszel-custom, got {{ agent_service_user.stdout }}."
-
     - name: Verify | Get Beszel binary ownership
       ansible.builtin.stat:
         path: /usr/local/bin/beszel-agent
@@ -47,6 +37,11 @@
       ansible.builtin.systemd_service:
         name: beszel-agent
       register: agent_service
+
+    - name: Verify | Assert the service runs as the configured user
+      ansible.builtin.assert:
+        that: agent_service.status.User == 'beszel-custom'
+        fail_msg: "Expected the Beszel binary agent service to run as beszel-custom, got {{ agent_service.status.User }}."
 
     - name: Verify | Assert PACKAGE_UPDATES_INTERVAL is set to the default
       ansible.builtin.assert:
