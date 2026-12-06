@@ -67,7 +67,8 @@ argument_specs:
         type: bool
         default: false
         description:
-          - Enable the "update available" notification in the Beszel hub web UI.
+          - Show an "update available" notification in the Beszel hub web UI when a newer release is published on GitHub.
+          - Corresponds to the Beszel setting RV(CHECK_UPDATES).
           - Requires Beszel v0.18.5 or later.
 
       hub_share_all_systems:
@@ -75,14 +76,15 @@ argument_specs:
         default: false
         description:
           - Share all systems with all users of the Beszel hub instead of only with the users each system is assigned to.
+          - Corresponds to the Beszel setting RV(SHARE_ALL_SYSTEMS).
           - Read-only users still cannot modify systems.
 
       hub_disable_ssh:
         type: bool
         default: false
         description:
-          - Disable the SSH fallback of the Beszel hub so it only uses WebSocket connections to agents.
-          - Agents registered without a hub URL will be unreachable.
+          - Disable the SSH fallback of the Beszel hub, so the hub only communicates with agents over WebSocket and never dials them over SSH.
+          - Agents registered without O(agent_hub_url) will be unreachable.
           - Requires Beszel v0.21.0 or later.
 
       hub_app_url:
@@ -90,6 +92,7 @@ argument_specs:
         default: ""
         description:
           - Public URL of the Beszel hub, used for links in notifications.
+          - Corresponds to the Beszel setting RV(APP_URL). Set this when the hub sits behind a reverse proxy or on a non-default URL.
           - "Example: V(https://beszel.example.tld)."
 
       hub_sync_system_names:
@@ -97,6 +100,7 @@ argument_specs:
         default: false
         description:
           - Sync system names with the hostnames reported by agents.
+          - Corresponds to the Beszel setting RV(SYNC_SYSTEM_NAMES).
           - Names are updated each time an agent connects, overwriting names set in the web UI.
           - Requires Beszel v0.21.0 or later.
 
