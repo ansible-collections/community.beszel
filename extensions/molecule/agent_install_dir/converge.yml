@@ -8,3 +8,5 @@
     - role: community.beszel.agent
       vars:
         agent_install_dir: /opt/beszel-agent
+        agent_user_name: beszel-install
+        agent_user_group: beszel-install-grp

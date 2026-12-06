@@ -4,6 +4,8 @@
   gather_facts: false
   vars:
     agent_install_dir: /opt/beszel-agent
+    agent_user_name: beszel-install
+    agent_user_group: beszel-install-grp
   tasks:
     - name: Verify | Find files in the Beszel binary agent install directory
       ansible.builtin.find:
@@ -25,12 +27,12 @@
     - name: Verify | Assert the Beszel binary agent is owned by the agent user
       ansible.builtin.assert:
         that:
-          - agent_binary.stat.pw_name == 'beszel'
-          - agent_binary.stat.gr_name == 'beszel'
+          - agent_binary.stat.pw_name == agent_user_name
+          - agent_binary.stat.gr_name == agent_user_group
           - agent_binary.stat.mode == '0755'
         fail_msg: >-
           {{ agent_install_dir }}/beszel-agent is {{ agent_binary.stat.pw_name }}:{{ agent_binary.stat.gr_name }}
-          {{ agent_binary.stat.mode }}, expected beszel:beszel 0755.
+          {{ agent_binary.stat.mode }}, expected {{ agent_user_name }}:{{ agent_user_group }} 0755.
 
     # A real second extraction: unarchive skips .tar.gz archives in check mode.
     - name: Verify | Extract the Beszel binary agent tarball again
@@ -39,8 +41,8 @@
         dest: "{{ agent_install_dir }}"
         include:
           - beszel-agent
-        owner: beszel
-        group: beszel
+        owner: "{{ agent_user_name }}"
+        group: "{{ agent_user_group }}"
         mode: u=rwx,g=rx,o=rx
         remote_src: true
       register: agent_unarchive_again
