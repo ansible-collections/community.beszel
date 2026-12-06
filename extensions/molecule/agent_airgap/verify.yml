@@ -3,15 +3,35 @@
   hosts: molecule
   gather_facts: false
   tasks:
+    - name: Verify | Get the legacy-named Beszel binary agent user's UID
+      ansible.builtin.command: id -u beszel-legacy
+      register: agent_user_id
+      changed_when: false
+
+    - name: Verify | Assert the legacy UID variable is applied
+      ansible.builtin.assert:
+        that: agent_user_id.stdout == '652'
+        fail_msg: "Expected the Beszel binary agent UID to be 652, got {{ agent_user_id.stdout }}."
+
     - name: Verify | Get the Beszel binary agent user's primary group
-      ansible.builtin.command: id -gn beszel
+      ansible.builtin.command: id -gn beszel-legacy
       register: agent_primary_group
       changed_when: false
 
     - name: Verify | Assert the Beszel binary agent user's default primary group
       ansible.builtin.assert:
-        that: agent_primary_group.stdout == 'beszel'
-        fail_msg: "Expected beszel to be the Beszel binary agent user's primary group by default, got {{ agent_primary_group.stdout }}."
+        that: agent_primary_group.stdout == 'beszel-legacy'
+        fail_msg: "Expected the legacy user alias to set the primary group to beszel-legacy, got {{ agent_primary_group.stdout }}."
+
+    - name: Verify | Get Beszel binary agent systemd service user
+      ansible.builtin.command: systemctl show --property=User --value beszel-agent
+      register: agent_service_user
+      changed_when: false
+
+    - name: Verify | Assert the service uses the legacy user alias
+      ansible.builtin.assert:
+        that: agent_service_user.stdout == 'beszel-legacy'
+        fail_msg: "Expected the Beszel binary agent service to run as beszel-legacy, got {{ agent_service_user.stdout }}."
 
     - name: Verify | Get Beszel binary ownership
       ansible.builtin.stat:
@@ -20,5 +40,5 @@
 
     - name: Verify | Assert Beszel binary uses the default group
       ansible.builtin.assert:
-        that: agent_binary.stat.gr_name == 'beszel'
-        fail_msg: "Expected the Beszel binary group to default to beszel, got {{ agent_binary.stat.gr_name }}."
+        that: agent_binary.stat.gr_name == 'beszel-legacy'
+        fail_msg: "Expected the Beszel binary group to default to beszel-legacy, got {{ agent_binary.stat.gr_name }}."

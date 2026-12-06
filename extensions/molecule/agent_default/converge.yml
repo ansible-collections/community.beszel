@@ -7,6 +7,8 @@
   roles:
     - role: community.beszel.agent
       vars:
+        agent_user_name: beszel-custom
+        agent_user_uid: 651
         agent_user_group: beszel-primary
   post_tasks:
     - name: Converge | Add Beszel binary agent to Beszel Hub
