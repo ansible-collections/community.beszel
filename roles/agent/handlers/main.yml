@@ -22,7 +22,7 @@
       - --action=change
       - --settle
       - --sysname-match=nvme[0-9]*
-      - --sysname-match=sd[a-z]
+      - --sysname-match=sd*[!0-9]
     removes: /run/udev/control
   changed_when: true
 
