@@ -12,7 +12,7 @@
 
 - name: agent_absent | Remove user for the Beszel binary agent
   ansible.builtin.user:
-    name: "{{ agent_user }}"
+    name: "{{ agent_user_name }}"
     shell: /sbin/nologin
     state: absent
 

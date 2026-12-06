@@ -17,11 +17,12 @@ agent_public_key: ""
 # Directory to install the Beszel binary agent into
 agent_install_dir: /usr/local/bin
 # Name of the user to create and run the Beszel binary agent as
-agent_user: beszel
+# agent_user is retained as a deprecated compatibility alias.
+agent_user_name: "{{ agent_user | default('beszel') }}"
 # Primary group for the Beszel binary agent user (defaults to the user name)
-agent_user_group: "{{ agent_user }}"
+agent_user_group: "{{ agent_user_name }}"
 # UID for the agent user used to run the Beszel binary agent (chosen automatically by the OS if not specified).
-# agent_uid: 1001
+# agent_user_uid: 1001
 # Custom arguments for the Beszel binary agent
 agent_args: ""
 # Disable the SSH server of the Beszel binary agent (v0.18.4+)

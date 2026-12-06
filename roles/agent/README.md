@@ -58,26 +58,30 @@ agent_install_dir: /usr/local/bin
 Directory to install the Beszel binary agent into.
 
 ```yaml
-agent_user: beszel
+agent_user_name: beszel
 ```
 
-Name of the user to create and run the Beszel binary agent as.
+Name of the user to create and run the Beszel binary agent as. The legacy
+`agent_user` variable remains supported as a deprecated alias;
+`agent_user_name` takes precedence when both are set.
 
 ```yaml
-agent_user_group: "{{ agent_user }}"
+agent_user_group: "{{ agent_user_name }}"
 ```
 
-Primary group for the Beszel binary agent user. The role creates a system group with this name. Defaults to the value of `agent_user`. To configure a different primary group:
+Primary group for the Beszel binary agent user. The role creates a system group with this name. Defaults to the value of `agent_user_name`. To configure a different primary group:
 
 ```yaml
 agent_user_group: monitoring
 ```
 
 ```yaml
-# agent_uid: 1001
+# agent_user_uid: 1001
 ```
 
-UID for the agent user used to run the Beszel binary agent (chosen automatically by the OS if not specified).
+UID for the agent user used to run the Beszel binary agent (chosen automatically
+by the OS if not specified). The legacy `agent_uid` variable remains supported
+as a deprecated alias; `agent_user_uid` takes precedence when both are set.
 
 ```yaml
 agent_args: ""

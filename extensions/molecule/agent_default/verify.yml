@@ -3,8 +3,18 @@
   hosts: molecule
   gather_facts: false
   tasks:
+    - name: Verify | Get the Beszel binary agent user's UID
+      ansible.builtin.command: id -u beszel-custom
+      register: agent_user_id
+      changed_when: false
+
+    - name: Verify | Assert the Beszel binary agent user's configured UID
+      ansible.builtin.assert:
+        that: agent_user_id.stdout == '651'
+        fail_msg: "Expected the Beszel binary agent UID to be 651, got {{ agent_user_id.stdout }}."
+
     - name: Verify | Get the Beszel binary agent user's primary group
-      ansible.builtin.command: id -gn beszel
+      ansible.builtin.command: id -gn beszel-custom
       register: agent_primary_group
       changed_when: false
 
@@ -27,6 +37,11 @@
       ansible.builtin.systemd_service:
         name: beszel-agent
       register: agent_service
+
+    - name: Verify | Assert the service runs as the configured user
+      ansible.builtin.assert:
+        that: agent_service.status.User == 'beszel-custom'
+        fail_msg: "Expected the Beszel binary agent service to run as beszel-custom, got {{ agent_service.status.User }}."
 
     - name: Verify | Assert PACKAGE_UPDATES_INTERVAL is set to the default
       ansible.builtin.assert:

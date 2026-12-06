@@ -1,0 +1,6 @@
+---
+minor_changes:
+  - community.beszel.agent - Add ``agent_user_name`` and ``agent_user_uid`` as the preferred variables for configuring the agent account.
+
+deprecated_features:
+  - community.beszel.agent - Deprecate ``agent_user`` and ``agent_uid`` in favor of ``agent_user_name`` and ``agent_user_uid``. The old variables remain supported for backward compatibility.

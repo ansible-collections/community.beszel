@@ -81,8 +81,8 @@
 
 - name: agent_present | Create user for the Beszel binary agent
   ansible.builtin.user:
-    name: "{{ agent_user }}"
-    uid: "{{ agent_uid | default(omit) }}"
+    name: "{{ agent_user_name }}"
+    uid: "{{ agent_user_uid | default(agent_uid | default(omit)) }}"
     group: "{{ agent_user_group }}"
     shell: /sbin/nologin
     system: true
@@ -99,7 +99,7 @@
 - name: agent_present | Add beszel user to disk group for S.M.A.R.T disk access
   when: agent_smart_disks | length > 0
   ansible.builtin.user:
-    name: "{{ agent_user }}"
+    name: "{{ agent_user_name }}"
     groups: disk
     append: true
 
