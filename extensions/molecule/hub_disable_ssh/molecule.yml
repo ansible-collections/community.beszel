@@ -7,7 +7,9 @@ ansible:
 scenario:
   test_sequence:
     - create
+    - prepare
     - converge
+    - idempotence
     - verify
     - cleanup
     - destroy
