@@ -1,0 +1,6 @@
+---
+minor_changes:
+  - Update the Beszel hub container image used by Molecule scenarios from ``0.19.0`` to ``0.21.2``.
+
+breaking_changes:
+  - Drop support for Ansible Core 2.19, which reached end of life in November 2026. Ansible Core 2.20 or later is now required.
