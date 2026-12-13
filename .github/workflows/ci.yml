@@ -3,6 +3,13 @@ name: CI
 
 on:
   pull_request:
+    paths:
+      - "roles/**"
+      - "plugins/**"
+      - "meta/**"
+      - "extensions/molecule/**"
+      - "tests/**"
+      - "galaxy.yml"
   # Run CI once per day (at 07:30 UTC)
   schedule:
     - cron: "30 7 * * *"
