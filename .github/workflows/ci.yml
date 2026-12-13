@@ -8,6 +8,7 @@ on:
       - "plugins/**"
       - "meta/**"
       - "extensions/molecule/**"
+      - "tests/**"
       - "galaxy.yml"
   # Run CI once per day (at 07:30 UTC)
   schedule:
