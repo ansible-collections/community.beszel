@@ -7,9 +7,8 @@ on:
       - "roles/**"
       - "plugins/**"
       - "meta/**"
+      - "extensions/molecule/**"
       - "galaxy.yml"
-      - "README.md"
-      - "LICENSE"
   # Run CI once per day (at 07:30 UTC)
   schedule:
     - cron: "30 7 * * *"
