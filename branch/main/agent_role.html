@@ -1,0 +1,518 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="2.29.2" name="antsibull-docs" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>community.beszel.agent role – Install and configure a Beszel binary agent. &mdash; community.beszel  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=41de9001" />
+      <link rel="stylesheet" type="text/css" href="_static/css/ansible.css?v=b54c304f" />
+      <link rel="stylesheet" type="text/css" href="_static/antsibull-minimal.css" />
+      <link rel="stylesheet" type="text/css" href="_static/css/rtd-ethical-ads.css?v=289b023e" />
+
+  
+    <link rel="shortcut icon" href="_static/images/Ansible-Mark-RGB_Black.png"/>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=7f41d439"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="community.beszel.hub role – Install and configure a Beszel hub." href="hub_role.html" />
+    <link rel="prev" title="community.beszel.universal_token module – Enable or disable the universal token for the Beszel hub." href="universal_token_module.html" /><!-- extra head elements for Ansible beyond RTD Sphinx Theme -->
+
+
+
+
+</head>
+
+<body class="wy-body-for-nav"><!-- extra body elements for Ansible beyond RTD Sphinx Theme -->
+
+<div class="DocSite-globalNav ansibleNav">
+  <ul>
+    <li><a href="https://www.ansible.com/blog" target="_blank">Blog</a></li>
+    <li><a href="https://forum.ansible.com/" target="_blank">Ansible community forum</a></li>
+    <li><a href="https://docs.ansible.com/" target="_blank">Documentation</a></li>
+  </ul>
+</div>
+
+<a class="DocSite-nav" href="https://ansible-collections.github.io/community.beszel/" style="padding-bottom: 30px;">
+
+  <img class="DocSiteNav-logo"
+    src="_static/images/Ansible-Mark-RGB_White.png"
+    alt="Ansible Logo">
+  <div class="DocSiteNav-title">community.beszel documentation</div>
+</a>
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            community.beszel
+          </a><!--- Based on https://github.com/rtfd/sphinx_rtd_theme/pull/438/files -->
+
+<div class="version">
+  
+    
+  
+</div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <label class="sr-only" for="q">Search docs:</label>
+    <input type="text" class="st-default-search-input" id="q" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="system_module.html">community.beszel.system module – Manage Beszel systems.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="system_info_module.html">community.beszel.system_info module – Get information about Beszel systems.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="universal_token_module.html">community.beszel.universal_token module – Enable or disable the universal token for the Beszel hub.</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">community.beszel.agent role – Install and configure a Beszel binary agent.</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#entry-point-main-install-and-configure-a-beszel-binary-agent">Entry point <code class="docutils literal notranslate"><span class="pre">main</span></code> – Install and configure a Beszel binary agent.</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#synopsis">Synopsis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#parameters">Parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#collection-links">Collection links</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="hub_role.html">community.beszel.hub role – Install and configure a Beszel hub.</a></li>
+</ul>
+<!-- extra nav elements for Ansible beyond RTD Sphinx Theme -->
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">community.beszel</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">community.beszel.agent role – Install and configure a Beszel binary agent.</li>
+      <li class="wy-breadcrumbs-aside">
+              <!-- User defined GitHub URL -->
+              <a href="https://github.com/ansible-collections/community.beszel/edit/main/roles/agent/meta/argument_specs.yml?description=%23%23%23%23%23%20SUMMARY%0A%3C!—%20Your%20description%20here%20–%3E%0A%0A%0A%23%23%23%23%23%20ISSUE%20TYPE%0A-%20Docs%20Pull%20Request%0A%0A%2Blabel:%20docsite_pr" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+
+  
+           <div itemprop="articleBody">
+             
+  <span class="target" id="ansible-collections-community-beszel-agent-role"></span><section id="community-beszel-agent-role-install-and-configure-a-beszel-binary-agent">
+<h1>community.beszel.agent role – Install and configure a Beszel binary agent.<a class="headerlink" href="#community-beszel-agent-role-install-and-configure-a-beszel-binary-agent" title="Link to this heading"></a></h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This role is part of the <a class="reference external" href="https://galaxy.ansible.com/ui/repo/published/community/beszel/">community.beszel collection</a> (version 3.0.0).</p>
+<p>It is not included in <code class="docutils literal notranslate"><span class="pre">ansible-core</span></code>.
+To check whether it is installed, run <code class="code docutils literal notranslate"><span class="pre">ansible-galaxy</span> <span class="pre">collection</span> <span class="pre">list</span></code>.</p>
+<p>To install it use: <code class="code docutils literal notranslate"><span class="pre">ansible-galaxy</span> <span class="pre">collection</span> <span class="pre">install</span> <span class="pre">community.beszel</span></code>.</p>
+<p>To use it in a playbook, specify: <code class="code docutils literal notranslate"><span class="pre">community.beszel.agent</span></code>.</p>
+</div>
+<nav class="contents local" id="contents">
+<ul class="simple">
+<li><p><a class="reference internal" href="#entry-point-main-install-and-configure-a-beszel-binary-agent" id="id1">Entry point <code class="docutils literal notranslate"><span class="pre">main</span></code> – Install and configure a Beszel binary agent.</a></p>
+<ul>
+<li><p><a class="reference internal" href="#synopsis" id="id2">Synopsis</a></p></li>
+<li><p><a class="reference internal" href="#parameters" id="id3">Parameters</a></p></li>
+</ul>
+</li>
+</ul>
+</nav>
+<span class="target" id="ansible-collections-community-beszel-agent-role-entrypoint-main"></span><section id="entry-point-main-install-and-configure-a-beszel-binary-agent">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">Entry point <code class="docutils literal notranslate"><span class="pre">main</span></code> – Install and configure a Beszel binary agent.</a><a class="headerlink" href="#entry-point-main-install-and-configure-a-beszel-binary-agent" title="Link to this heading"></a></h2>
+<section id="synopsis">
+<h3><a class="toc-backref" href="#id2" role="doc-backlink">Synopsis</a><a class="headerlink" href="#synopsis" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>This role installs and configures the Beszel binary agent on the target host.</p></li>
+<li><p><code class="ansible-option docutils literal notranslate"><strong><a class="reference internal" href="#ansible-collections-community-beszel-agent-role-parameter-main-agent-public-key"><span class="std std-ref"><span class="pre">agent_public_key</span></span></a></strong></code> is always required.</p></li>
+<li><p><code class="ansible-option docutils literal notranslate"><strong><a class="reference internal" href="#ansible-collections-community-beszel-agent-role-parameter-main-agent-token"><span class="std std-ref"><span class="pre">agent_token</span></span></a></strong></code> and <code class="ansible-option docutils literal notranslate"><strong><a class="reference internal" href="#ansible-collections-community-beszel-agent-role-parameter-main-agent-hub-url"><span class="std std-ref"><span class="pre">agent_hub_url</span></span></a></strong></code> must be provided together for universal token-based automatic registration.</p></li>
+</ul>
+</section>
+<section id="parameters">
+<h3><a class="toc-backref" href="#id3" role="doc-backlink">Parameters</a><a class="headerlink" href="#parameters" title="Link to this heading"></a></h3>
+<table class="longtable ansible-option-table docutils align-default" style="width: 100%">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Comments</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><div class="ansible-option-cell">
+<div class="ansibleOptionAnchor" id="parameter-main--agent_airgap"></div><p class="ansible-option-title" id="ansible-collections-community-beszel-agent-role-parameter-main-agent-airgap"><strong>agent_airgap</strong></p>
+<a class="ansibleOptionLink" href="#parameter-main--agent_airgap" title="Permalink to this option"></a><p class="ansible-option-type-line"><span class="ansible-option-type">boolean</span></p>
+</div></td>
+<td><div class="ansible-option-cell"><p>Enable air-gapped deployment mode.</p>
+<p>When <code class="ansible-value docutils literal notranslate"><span class="pre">true</span></code>, the Beszel binary agent must be provided on the Ansible Controller and will be copied to the target host instead of being downloaded from GitHub.</p>
+<p class="ansible-option-line"><strong class="ansible-option-choices">Choices:</strong></p>
+<ul class="simple">
+<li><p><code class="ansible-option-default-bold docutils literal notranslate"><strong><span class="pre">false</span></strong></code> <span class="ansible-option-choices-default-mark">← (default)</span></p></li>
+<li><p><code class="ansible-option-choices-entry docutils literal notranslate"><span class="pre">true</span></code></p></li>
+</ul>
+</div></td>
+</tr>
+<tr class="row-odd"><td><div class="ansible-option-cell">
+<div class="ansibleOptionAnchor" id="parameter-main--agent_args"></div><p class="ansible-option-title" id="ansible-collections-community-beszel-agent-role-parameter-main-agent-args"><strong>agent_args</strong></p>
+<a class="ansibleOptionLink" href="#parameter-main--agent_args" title="Permalink to this option"></a><p class="ansible-option-type-line"><span class="ansible-option-type">string</span></p>
+</div></td>
+<td><div class="ansible-option-cell"><p>Custom arguments for the Beszel binary agent.</p>
+<p class="ansible-option-line"><strong class="ansible-option-default-bold">Default:</strong> <code class="ansible-option-default docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p>
+</div></td>
+</tr>
+<tr class="row-even"><td><div class="ansible-option-cell">
+<div class="ansibleOptionAnchor" id="parameter-main--agent_disable_ssh"></div><p class="ansible-option-title" id="ansible-collections-community-beszel-agent-role-parameter-main-agent-disable-ssh"><strong>agent_disable_ssh</strong></p>
+<a class="ansibleOptionLink" href="#parameter-main--agent_disable_ssh" title="Permalink to this option"></a><p class="ansible-option-type-line"><span class="ansible-option-type">boolean</span></p>
+</div></td>
+<td><div class="ansible-option-cell"><p>Disable the SSH server of the Beszel binary agent so it only connects to the Beszel hub via WebSocket.</p>
+<p>When <code class="ansible-value docutils literal notranslate"><span class="pre">true</span></code>, both <code class="ansible-option docutils literal notranslate"><strong><a class="reference internal" href="#ansible-collections-community-beszel-agent-role-parameter-main-agent-hub-url"><span class="std std-ref"><span class="pre">agent_hub_url</span></span></a></strong></code> and <code class="ansible-option docutils literal notranslate"><strong><a class="reference internal" href="#ansible-collections-community-beszel-agent-role-parameter-main-agent-token"><span class="std std-ref"><span class="pre">agent_token</span></span></a></strong></code> must be provided, because the WebSocket connection is the only way for the agent to reach the Beszel hub.</p>
+<p>Requires Beszel v0.18.4 or later.</p>
+<p class="ansible-option-line"><strong class="ansible-option-choices">Choices:</strong></p>
+<ul class="simple">
+<li><p><code class="ansible-option-default-bold docutils literal notranslate"><strong><span class="pre">false</span></strong></code> <span class="ansible-option-choices-default-mark">← (default)</span></p></li>
+<li><p><code class="ansible-option-choices-entry docutils literal notranslate"><span class="pre">true</span></code></p></li>
+</ul>
+</div></td>
+</tr>
+<tr class="row-odd"><td><div class="ansible-option-cell">
+<div class="ansibleOptionAnchor" id="parameter-main--agent_docker_host"></div><p class="ansible-option-title" id="ansible-collections-community-beszel-agent-role-parameter-main-agent-docker-host"><strong>agent_docker_host</strong></p>
+<a class="ansibleOptionLink" href="#parameter-main--agent_docker_host" title="Permalink to this option"></a><p class="ansible-option-type-line"><span class="ansible-option-type">string</span></p>
+</div></td>
+<td><div class="ansible-option-cell"><p>Docker host URL for the Beszel binary agent to use for container statistics.</p>
+<p>Example using a socket proxy: <code class="ansible-value docutils literal notranslate"><span class="pre">tcp://localhost:2375</span></code>.</p>
+<p class="ansible-option-line"><strong class="ansible-option-default-bold">Default:</strong> <code class="ansible-option-default docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p>
+</div></td>
+</tr>
+<tr class="row-even"><td><div class="ansible-option-cell">
+<div class="ansibleOptionAnchor" id="parameter-main--agent_extra_filesystems"></div><p class="ansible-option-title" id="ansible-collections-community-beszel-agent-role-parameter-main-agent-extra-filesystems"><strong>agent_extra_filesystems</strong></p>
+<a class="ansibleOptionLink" href="#parameter-main--agent_extra_filesystems" title="Permalink to this option"></a><p class="ansible-option-type-line"><span class="ansible-option-type">list</span> / <span class="ansible-option-elements">elements=string</span></p>
+</div></td>
+<td><div class="ansible-option-cell"><p>Extra filesystems to be monitored by the Beszel binary agent.</p>
+<p class="ansible-option-line"><strong class="ansible-option-default-bold">Default:</strong> <code class="ansible-option-default docutils literal notranslate"><span class="pre">[]</span></code></p>
+</div></td>
+</tr>
+<tr class="row-odd"><td><div class="ansible-option-cell">
+<div class="ansibleOptionAnchor" id="parameter-main--agent_gpus"></div><p class="ansible-option-title" id="ansible-collections-community-beszel-agent-role-parameter-main-agent-gpus"><strong>agent_gpus</strong></p>
+<a class="ansibleOptionLink" href="#parameter-main--agent_gpus" title="Permalink to this option"></a><p class="ansible-option-type-line"><span class="ansible-option-type">list</span> / <span class="ansible-option-elements">elements=dictionary</span></p>
+</div></td>
+<td><div class="ansible-option-cell"><p>GPU devices to be monitored by the Beszel binary agent.</p>
+<p>Each GPU should be a dict with <code class="docutils literal notranslate"><span class="pre">path</span></code> and <code class="docutils literal notranslate"><span class="pre">type</span></code> keys.</p>
+<p>Supported types are <code class="ansible-value docutils literal notranslate"><span class="pre">nvidia</span></code>, <code class="ansible-value docutils literal notranslate"><span class="pre">intel</span></code>, and <code class="ansible-value docutils literal notranslate"><span class="pre">amd</span></code>.</p>
+<p class="ansible-option-line"><strong class="ansible-option-default-bold">Default:</strong> <code class="ansible-option-default docutils literal notranslate"><span class="pre">[]</span></code></p>
+</div></td>
+</tr>
+<tr class="row-even"><td><div class="ansible-option-indent"></div><div class="ansible-option-cell">
+<div class="ansibleOptionAnchor" id="parameter-main--agent_gpus/path"></div><p class="ansible-option-title" id="ansible-collections-community-beszel-agent-role-parameter-main-agent-gpus-path"><strong>path</strong></p>
+<a class="ansibleOptionLink" href="#parameter-main--agent_gpus/path" title="Permalink to this option"></a><p class="ansible-option-type-line"><span class="ansible-option-type">string</span> / <span class="ansible-option-required">required</span></p>
+</div></td>
+<td><div class="ansible-option-indent-desc"></div><div class="ansible-option-cell"><p>Path to the GPU device (for example, <code class="ansible-value docutils literal notranslate"><span class="pre">/dev/nvidia0</span></code>).</p>
+</div></td>
+</tr>
+<tr class="row-odd"><td><div class="ansible-option-indent"></div><div class="ansible-option-cell">
+<div class="ansibleOptionAnchor" id="parameter-main--agent_gpus/type"></div><p class="ansible-option-title" id="ansible-collections-community-beszel-agent-role-parameter-main-agent-gpus-type"><strong>type</strong></p>
+<a class="ansibleOptionLink" href="#parameter-main--agent_gpus/type" title="Permalink to this option"></a><p class="ansible-option-type-line"><span class="ansible-option-type">string</span> / <span class="ansible-option-required">required</span></p>
+</div></td>
+<td><div class="ansible-option-indent-desc"></div><div class="ansible-option-cell"><p>Type of the GPU.</p>
+<p class="ansible-option-line"><strong class="ansible-option-choices">Choices:</strong></p>
+<ul class="simple">
+<li><p><code class="ansible-option-choices-entry docutils literal notranslate"><span class="pre">&quot;nvidia&quot;</span></code></p></li>
+<li><p><code class="ansible-option-choices-entry docutils literal notranslate"><span class="pre">&quot;intel&quot;</span></code></p></li>
+<li><p><code class="ansible-option-choices-entry docutils literal notranslate"><span class="pre">&quot;amd&quot;</span></code></p></li>
+</ul>
+</div></td>
+</tr>
+<tr class="row-even"><td><div class="ansible-option-cell">
+<div class="ansibleOptionAnchor" id="parameter-main--agent_hub_url"></div><p class="ansible-option-title" id="ansible-collections-community-beszel-agent-role-parameter-main-agent-hub-url"><strong>agent_hub_url</strong></p>
+<a class="ansibleOptionLink" href="#parameter-main--agent_hub_url" title="Permalink to this option"></a><p class="ansible-option-type-line"><span class="ansible-option-type">string</span></p>
+</div></td>
+<td><div class="ansible-option-cell"><p>URL of the Beszel hub for the Beszel binary agent to connect to.</p>
+<p>Required when using universal token-based automatic registration with <code class="ansible-option docutils literal notranslate"><strong><a class="reference internal" href="#ansible-collections-community-beszel-agent-role-parameter-main-agent-token"><span class="std std-ref"><span class="pre">agent_token</span></span></a></strong></code>.</p>
+<p class="ansible-option-line"><strong class="ansible-option-default-bold">Default:</strong> <code class="ansible-option-default docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p>
+</div></td>
+</tr>
+<tr class="row-odd"><td><div class="ansible-option-cell">
+<div class="ansibleOptionAnchor" id="parameter-main--agent_icmp"></div><p class="ansible-option-title" id="ansible-collections-community-beszel-agent-role-parameter-main-agent-icmp"><strong>agent_icmp</strong></p>
+<a class="ansibleOptionLink" href="#parameter-main--agent_icmp" title="Permalink to this option"></a><p class="ansible-option-type-line"><span class="ansible-option-type">boolean</span></p>
+</div></td>
+<td><div class="ansible-option-cell"><p>Grant the Beszel binary agent the <code class="docutils literal notranslate"><span class="pre">CAP_NET_RAW</span></code> capability so it can use raw sockets for ICMP network monitors.</p>
+<p>When <code class="ansible-value docutils literal notranslate"><span class="pre">false</span></code>, ICMP network monitors only work if the host allows unprivileged ICMP datagram sockets.</p>
+<p>Requires Beszel v0.20.0 or later.</p>
+<p class="ansible-option-line"><strong class="ansible-option-choices">Choices:</strong></p>
+<ul class="simple">
+<li><p><code class="ansible-option-default-bold docutils literal notranslate"><strong><span class="pre">false</span></strong></code> <span class="ansible-option-choices-default-mark">← (default)</span></p></li>
+<li><p><code class="ansible-option-choices-entry docutils literal notranslate"><span class="pre">true</span></code></p></li>
+</ul>
+</div></td>
+</tr>
+<tr class="row-even"><td><div class="ansible-option-cell">
+<div class="ansibleOptionAnchor" id="parameter-main--agent_install_dir"></div><p class="ansible-option-title" id="ansible-collections-community-beszel-agent-role-parameter-main-agent-install-dir"><strong>agent_install_dir</strong></p>
+<a class="ansibleOptionLink" href="#parameter-main--agent_install_dir" title="Permalink to this option"></a><p class="ansible-option-type-line"><span class="ansible-option-type">string</span></p>
+</div></td>
+<td><div class="ansible-option-cell"><p>Directory to install the Beszel binary agent into. It is created if it does not exist.</p>
+<p>Only the <code class="docutils literal notranslate"><span class="pre">beszel-agent</span></code> binary is installed there, owned by <code class="ansible-option docutils literal notranslate"><strong><a class="reference internal" href="#ansible-collections-community-beszel-agent-role-parameter-main-agent-user-name"><span class="std std-ref"><span class="pre">agent_user_name</span></span></a></strong></code> with group <code class="ansible-option docutils literal notranslate"><strong><a class="reference internal" href="#ansible-collections-community-beszel-agent-role-parameter-main-agent-user-group"><span class="std std-ref"><span class="pre">agent_user_group</span></span></a></strong></code>. The owner and mode of the directory itself are not changed.</p>
+<p class="ansible-option-line"><strong class="ansible-option-default-bold">Default:</strong> <code class="ansible-option-default docutils literal notranslate"><span class="pre">&quot;/usr/local/bin&quot;</span></code></p>
+</div></td>
+</tr>
+<tr class="row-odd"><td><div class="ansible-option-cell">
+<div class="ansibleOptionAnchor" id="parameter-main--agent_name"></div><p class="ansible-option-title" id="ansible-collections-community-beszel-agent-role-parameter-main-agent-name"><strong>agent_name</strong></p>
+<a class="ansibleOptionLink" href="#parameter-main--agent_name" title="Permalink to this option"></a><p class="ansible-option-type-line"><span class="ansible-option-type">string</span></p>
+</div></td>
+<td><div class="ansible-option-cell"><p>Name of the host in the Beszel hub used instead of the system hostname when registering.</p>
+<p>Requires Beszel v0.13.0 or later.</p>
+<p class="ansible-option-line"><strong class="ansible-option-default-bold">Default:</strong> <code class="ansible-option-default docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p>
+</div></td>
+</tr>
+<tr class="row-even"><td><div class="ansible-option-cell">
+<div class="ansibleOptionAnchor" id="parameter-main--agent_package_updates_interval"></div><p class="ansible-option-title" id="ansible-collections-community-beszel-agent-role-parameter-main-agent-package-updates-interval"><strong>agent_package_updates_interval</strong></p>
+<a class="ansibleOptionLink" href="#parameter-main--agent_package_updates_interval" title="Permalink to this option"></a><p class="ansible-option-type-line"><span class="ansible-option-type">string</span></p>
+</div></td>
+<td><div class="ansible-option-cell"><p>Interval between package update checks by the Beszel binary agent.</p>
+<p>Accepts a Go duration such as <code class="ansible-value docutils literal notranslate"><span class="pre">30m</span></code> or <code class="ansible-value docutils literal notranslate"><span class="pre">6h</span></code>. Set to <code class="ansible-value docutils literal notranslate"><span class="pre">0</span></code> to disable package update checks.</p>
+<p>Requires Beszel v0.21.0 or later.</p>
+<p class="ansible-option-line"><strong class="ansible-option-default-bold">Default:</strong> <code class="ansible-option-default docutils literal notranslate"><span class="pre">&quot;1h&quot;</span></code></p>
+</div></td>
+</tr>
+<tr class="row-odd"><td><div class="ansible-option-cell">
+<div class="ansibleOptionAnchor" id="parameter-main--agent_port"></div><p class="ansible-option-title" id="ansible-collections-community-beszel-agent-role-parameter-main-agent-port"><strong>agent_port</strong></p>
+<a class="ansibleOptionLink" href="#parameter-main--agent_port" title="Permalink to this option"></a><p class="ansible-option-type-line"><span class="ansible-option-type">integer</span></p>
+</div></td>
+<td><div class="ansible-option-cell"><p>Port for the Beszel binary agent to listen on.</p>
+<p class="ansible-option-line"><strong class="ansible-option-default-bold">Default:</strong> <code class="ansible-option-default docutils literal notranslate"><span class="pre">45876</span></code></p>
+</div></td>
+</tr>
+<tr class="row-even"><td><div class="ansible-option-cell">
+<div class="ansibleOptionAnchor" id="parameter-main--agent_public_key"></div><p class="ansible-option-title" id="ansible-collections-community-beszel-agent-role-parameter-main-agent-public-key"><strong>agent_public_key</strong></p>
+<a class="ansibleOptionLink" href="#parameter-main--agent_public_key" title="Permalink to this option"></a><p class="ansible-option-type-line"><span class="ansible-option-type">string</span></p>
+</div></td>
+<td><div class="ansible-option-cell"><p>Public key used for system-specific registration to authenticate the Beszel binary agent to the Hub.</p>
+<p><code class="ansible-option docutils literal notranslate"><strong><a class="reference internal" href="#ansible-collections-community-beszel-agent-role-parameter-main-agent-public-key"><span class="std std-ref"><span class="pre">agent_public_key</span></span></a></strong></code> is always required.</p>
+<p class="ansible-option-line"><strong class="ansible-option-default-bold">Default:</strong> <code class="ansible-option-default docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p>
+</div></td>
+</tr>
+<tr class="row-odd"><td><div class="ansible-option-cell">
+<div class="ansibleOptionAnchor" id="parameter-main--agent_sensors"></div><p class="ansible-option-title" id="ansible-collections-community-beszel-agent-role-parameter-main-agent-sensors"><strong>agent_sensors</strong></p>
+<a class="ansibleOptionLink" href="#parameter-main--agent_sensors" title="Permalink to this option"></a><p class="ansible-option-type-line"><span class="ansible-option-type">string</span></p>
+</div></td>
+<td><div class="ansible-option-cell"><p>Temperature sensors to be monitored by the Beszel binary agent. All sensors are monitored if not specified.</p>
+<p>Accepts a comma-separated list of sensor names, which may contain <code class="docutils literal notranslate"><span class="pre">*</span></code> wildcards (for example, <code class="ansible-value docutils literal notranslate"><span class="pre">cpu_thermal,acpitz</span></code> or <code class="ansible-value docutils literal notranslate"><span class="pre">nct6798_*</span></code>).</p>
+<p>Prefix the list with <code class="docutils literal notranslate"><span class="pre">-</span></code> to exclude the listed sensors instead (for example, <code class="ansible-value docutils literal notranslate"><span class="pre">-nvme_composite</span></code>).</p>
+<p>Set to an empty string to disable temperature monitoring.</p>
+</div></td>
+</tr>
+<tr class="row-even"><td><div class="ansible-option-cell">
+<div class="ansibleOptionAnchor" id="parameter-main--agent_service_enabled"></div><p class="ansible-option-title" id="ansible-collections-community-beszel-agent-role-parameter-main-agent-service-enabled"><strong>agent_service_enabled</strong></p>
+<a class="ansibleOptionLink" href="#parameter-main--agent_service_enabled" title="Permalink to this option"></a><p class="ansible-option-type-line"><span class="ansible-option-type">boolean</span></p>
+</div></td>
+<td><div class="ansible-option-cell"><p>Enable the Beszel binary agent systemd service on boot.</p>
+<p class="ansible-option-line"><strong class="ansible-option-choices">Choices:</strong></p>
+<ul class="simple">
+<li><p><code class="ansible-option-choices-entry docutils literal notranslate"><span class="pre">false</span></code></p></li>
+<li><p><code class="ansible-option-default-bold docutils literal notranslate"><strong><span class="pre">true</span></strong></code> <span class="ansible-option-choices-default-mark">← (default)</span></p></li>
+</ul>
+</div></td>
+</tr>
+<tr class="row-odd"><td><div class="ansible-option-cell">
+<div class="ansibleOptionAnchor" id="parameter-main--agent_service_state"></div><p class="ansible-option-title" id="ansible-collections-community-beszel-agent-role-parameter-main-agent-service-state"><strong>agent_service_state</strong></p>
+<a class="ansibleOptionLink" href="#parameter-main--agent_service_state" title="Permalink to this option"></a><p class="ansible-option-type-line"><span class="ansible-option-type">string</span></p>
+</div></td>
+<td><div class="ansible-option-cell"><p>State of the Beszel binary agent systemd service.</p>
+<p class="ansible-option-line"><strong class="ansible-option-choices">Choices:</strong></p>
+<ul class="simple">
+<li><p><code class="ansible-option-default-bold docutils literal notranslate"><strong><span class="pre">&quot;started&quot;</span></strong></code> <span class="ansible-option-choices-default-mark">← (default)</span></p></li>
+<li><p><code class="ansible-option-choices-entry docutils literal notranslate"><span class="pre">&quot;stopped&quot;</span></code></p></li>
+<li><p><code class="ansible-option-choices-entry docutils literal notranslate"><span class="pre">&quot;restarted&quot;</span></code></p></li>
+<li><p><code class="ansible-option-choices-entry docutils literal notranslate"><span class="pre">&quot;reloaded&quot;</span></code></p></li>
+</ul>
+</div></td>
+</tr>
+<tr class="row-even"><td><div class="ansible-option-cell">
+<div class="ansibleOptionAnchor" id="parameter-main--agent_smart_disks"></div><p class="ansible-option-title" id="ansible-collections-community-beszel-agent-role-parameter-main-agent-smart-disks"><strong>agent_smart_disks</strong></p>
+<a class="ansibleOptionLink" href="#parameter-main--agent_smart_disks" title="Permalink to this option"></a><p class="ansible-option-type-line"><span class="ansible-option-type">list</span> / <span class="ansible-option-elements">elements=string</span></p>
+</div></td>
+<td><div class="ansible-option-cell"><p>Disks to be S.M.A.R.T monitored by the Beszel binary agent.</p>
+<p class="ansible-option-line"><strong class="ansible-option-default-bold">Default:</strong> <code class="ansible-option-default docutils literal notranslate"><span class="pre">[]</span></code></p>
+</div></td>
+</tr>
+<tr class="row-odd"><td><div class="ansible-option-cell">
+<div class="ansibleOptionAnchor" id="parameter-main--agent_smart_interval"></div><p class="ansible-option-title" id="ansible-collections-community-beszel-agent-role-parameter-main-agent-smart-interval"><strong>agent_smart_interval</strong></p>
+<a class="ansibleOptionLink" href="#parameter-main--agent_smart_interval" title="Permalink to this option"></a><p class="ansible-option-type-line"><span class="ansible-option-type">string</span></p>
+</div></td>
+<td><div class="ansible-option-cell"><p>Interval between S.M.A.R.T checks by the Beszel binary agent.</p>
+<p class="ansible-option-line"><strong class="ansible-option-default-bold">Default:</strong> <code class="ansible-option-default docutils literal notranslate"><span class="pre">&quot;1h&quot;</span></code></p>
+</div></td>
+</tr>
+<tr class="row-even"><td><div class="ansible-option-cell">
+<div class="ansibleOptionAnchor" id="parameter-main--agent_smart_udev_rule"></div><p class="ansible-option-title" id="ansible-collections-community-beszel-agent-role-parameter-main-agent-smart-udev-rule"><strong>agent_smart_udev_rule</strong></p>
+<a class="ansibleOptionLink" href="#parameter-main--agent_smart_udev_rule" title="Permalink to this option"></a><p class="ansible-option-type-line"><span class="ansible-option-type">boolean</span></p>
+</div></td>
+<td><div class="ansible-option-cell"><p>Install the udev rule <code class="docutils literal notranslate"><span class="pre">/etc/udev/rules.d/99-smartctl-disk-group.rules</span></code>, which gives the <code class="docutils literal notranslate"><span class="pre">disk</span></code> group read and write access (mode <code class="docutils literal notranslate"><span class="pre">0660</span></code>) to NVMe devices (<code class="docutils literal notranslate"><span class="pre">/dev/nvme*</span></code>) and SATA/SCSI disks (<code class="docutils literal notranslate"><span class="pre">/dev/sd*</span></code>, whole disks only, not partitions).</p>
+<p>Some distributions, such as Ubuntu, create NVMe controller devices such as <code class="docutils literal notranslate"><span class="pre">/dev/nvme0</span></code> as <code class="docutils literal notranslate"><span class="pre">root:root</span> <span class="pre">0600</span></code>, so S.M.A.R.T monitoring fails without this rule.</p>
+<p>Only applies when <code class="ansible-option docutils literal notranslate"><strong><a class="reference internal" href="#ansible-collections-community-beszel-agent-role-parameter-main-agent-smart-disks"><span class="std std-ref"><span class="pre">agent_smart_disks</span></span></a></strong></code> is not empty. Otherwise, or when <code class="ansible-value docutils literal notranslate"><span class="pre">false</span></code>, the rule is removed.</p>
+<p class="ansible-option-line"><strong class="ansible-option-choices">Choices:</strong></p>
+<ul class="simple">
+<li><p><code class="ansible-option-choices-entry docutils literal notranslate"><span class="pre">false</span></code></p></li>
+<li><p><code class="ansible-option-default-bold docutils literal notranslate"><strong><span class="pre">true</span></strong></code> <span class="ansible-option-choices-default-mark">← (default)</span></p></li>
+</ul>
+</div></td>
+</tr>
+<tr class="row-odd"><td><div class="ansible-option-cell">
+<div class="ansibleOptionAnchor" id="parameter-main--agent_state"></div><p class="ansible-option-title" id="ansible-collections-community-beszel-agent-role-parameter-main-agent-state"><strong>agent_state</strong></p>
+<a class="ansibleOptionLink" href="#parameter-main--agent_state" title="Permalink to this option"></a><p class="ansible-option-type-line"><span class="ansible-option-type">string</span></p>
+</div></td>
+<td><div class="ansible-option-cell"><p>State of the Beszel binary agent installation.</p>
+<p class="ansible-option-line"><strong class="ansible-option-choices">Choices:</strong></p>
+<ul class="simple">
+<li><p><code class="ansible-option-default-bold docutils literal notranslate"><strong><span class="pre">&quot;present&quot;</span></strong></code> <span class="ansible-option-choices-default-mark">← (default)</span></p></li>
+<li><p><code class="ansible-option-choices-entry docutils literal notranslate"><span class="pre">&quot;absent&quot;</span></code></p></li>
+</ul>
+</div></td>
+</tr>
+<tr class="row-even"><td><div class="ansible-option-cell">
+<div class="ansibleOptionAnchor" id="parameter-main--agent_systemd_journal_access"></div><p class="ansible-option-title" id="ansible-collections-community-beszel-agent-role-parameter-main-agent-systemd-journal-access"><strong>agent_systemd_journal_access</strong></p>
+<a class="ansibleOptionLink" href="#parameter-main--agent_systemd_journal_access" title="Permalink to this option"></a><p class="ansible-option-type-line"><span class="ansible-option-type">boolean</span></p>
+</div></td>
+<td><div class="ansible-option-cell"><p>Enable systemd journal access for the Beszel binary agent.</p>
+<p>When <code class="ansible-value docutils literal notranslate"><span class="pre">true</span></code>, the agent systemd service is granted access to read the systemd journal by adding <code class="docutils literal notranslate"><span class="pre">SupplementaryGroups=systemd-journal</span></code>. Requires systemd 243 or later.</p>
+<p class="ansible-option-line"><strong class="ansible-option-choices">Choices:</strong></p>
+<ul class="simple">
+<li><p><code class="ansible-option-choices-entry docutils literal notranslate"><span class="pre">false</span></code></p></li>
+<li><p><code class="ansible-option-default-bold docutils literal notranslate"><strong><span class="pre">true</span></strong></code> <span class="ansible-option-choices-default-mark">← (default)</span></p></li>
+</ul>
+</div></td>
+</tr>
+<tr class="row-odd"><td><div class="ansible-option-cell">
+<div class="ansibleOptionAnchor" id="parameter-main--agent_token"></div><p class="ansible-option-title" id="ansible-collections-community-beszel-agent-role-parameter-main-agent-token"><strong>agent_token</strong></p>
+<a class="ansibleOptionLink" href="#parameter-main--agent_token" title="Permalink to this option"></a><p class="ansible-option-type-line"><span class="ansible-option-type">string</span></p>
+</div></td>
+<td><div class="ansible-option-cell"><p>Universal token used for automatic registration with Beszel hub.</p>
+<p>If <code class="ansible-option docutils literal notranslate"><strong><a class="reference internal" href="#ansible-collections-community-beszel-agent-role-parameter-main-agent-token"><span class="std std-ref"><span class="pre">agent_token</span></span></a></strong></code> is provided, <code class="ansible-option docutils literal notranslate"><strong><a class="reference internal" href="#ansible-collections-community-beszel-agent-role-parameter-main-agent-hub-url"><span class="std std-ref"><span class="pre">agent_hub_url</span></span></a></strong></code> must also be provided.</p>
+<p class="ansible-option-line"><strong class="ansible-option-default-bold">Default:</strong> <code class="ansible-option-default docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p>
+</div></td>
+</tr>
+<tr class="row-even"><td><div class="ansible-option-cell">
+<div class="ansibleOptionAnchor" id="parameter-main--agent_uid"></div><p class="ansible-option-title" id="ansible-collections-community-beszel-agent-role-parameter-main-agent-uid"><strong>agent_uid</strong></p>
+<a class="ansibleOptionLink" href="#parameter-main--agent_uid" title="Permalink to this option"></a><p class="ansible-option-type-line"><span class="ansible-option-type">integer</span></p>
+</div></td>
+<td><div class="ansible-option-cell"><p>Deprecated compatibility alias for <code class="ansible-option docutils literal notranslate"><strong><a class="reference internal" href="#ansible-collections-community-beszel-agent-role-parameter-main-agent-user-uid"><span class="std std-ref"><span class="pre">agent_user_uid</span></span></a></strong></code>.</p>
+<p>Use <code class="ansible-option docutils literal notranslate"><strong><a class="reference internal" href="#ansible-collections-community-beszel-agent-role-parameter-main-agent-user-uid"><span class="std std-ref"><span class="pre">agent_user_uid</span></span></a></strong></code> instead.</p>
+</div></td>
+</tr>
+<tr class="row-odd"><td><div class="ansible-option-cell">
+<div class="ansibleOptionAnchor" id="parameter-main--agent_user"></div><p class="ansible-option-title" id="ansible-collections-community-beszel-agent-role-parameter-main-agent-user"><strong>agent_user</strong></p>
+<a class="ansibleOptionLink" href="#parameter-main--agent_user" title="Permalink to this option"></a><p class="ansible-option-type-line"><span class="ansible-option-type">string</span></p>
+</div></td>
+<td><div class="ansible-option-cell"><p>Deprecated compatibility alias for <code class="ansible-option docutils literal notranslate"><strong><a class="reference internal" href="#ansible-collections-community-beszel-agent-role-parameter-main-agent-user-name"><span class="std std-ref"><span class="pre">agent_user_name</span></span></a></strong></code>.</p>
+<p>Use <code class="ansible-option docutils literal notranslate"><strong><a class="reference internal" href="#ansible-collections-community-beszel-agent-role-parameter-main-agent-user-name"><span class="std std-ref"><span class="pre">agent_user_name</span></span></a></strong></code> instead.</p>
+</div></td>
+</tr>
+<tr class="row-even"><td><div class="ansible-option-cell">
+<div class="ansibleOptionAnchor" id="parameter-main--agent_user_group"></div><p class="ansible-option-title" id="ansible-collections-community-beszel-agent-role-parameter-main-agent-user-group"><strong>agent_user_group</strong></p>
+<a class="ansibleOptionLink" href="#parameter-main--agent_user_group" title="Permalink to this option"></a><p class="ansible-option-type-line"><span class="ansible-option-type">string</span></p>
+</div></td>
+<td><div class="ansible-option-cell"><p>Primary group for the Beszel binary agent user.</p>
+<p>Defaults to <code class="ansible-option docutils literal notranslate"><strong><a class="reference internal" href="#ansible-collections-community-beszel-agent-role-parameter-main-agent-user-name"><span class="std std-ref"><span class="pre">agent_user_name</span></span></a></strong></code>; a system group with this name is created.</p>
+<p class="ansible-option-line"><strong class="ansible-option-default-bold">Default:</strong> <code class="ansible-option-default docutils literal notranslate"><span class="pre">&quot;{{</span> <span class="pre">agent_user_name</span> <span class="pre">}}&quot;</span></code></p>
+</div></td>
+</tr>
+<tr class="row-odd"><td><div class="ansible-option-cell">
+<div class="ansibleOptionAnchor" id="parameter-main--agent_user_groups"></div><p class="ansible-option-title" id="ansible-collections-community-beszel-agent-role-parameter-main-agent-user-groups"><strong>agent_user_groups</strong></p>
+<a class="ansibleOptionLink" href="#parameter-main--agent_user_groups" title="Permalink to this option"></a><p class="ansible-option-type-line"><span class="ansible-option-type">list</span> / <span class="ansible-option-elements">elements=string</span></p>
+</div></td>
+<td><div class="ansible-option-cell"><p>Supplementary groups to add the Beszel binary agent user to.</p>
+<p>The user’s primary group is set by <code class="ansible-option docutils literal notranslate"><strong><a class="reference internal" href="#ansible-collections-community-beszel-agent-role-parameter-main-agent-user-group"><span class="std std-ref"><span class="pre">agent_user_group</span></span></a></strong></code>.</p>
+<p>WARNING: Adding the user to the <code class="ansible-value docutils literal notranslate"><span class="pre">docker</span></code> group grants effective root access and defeats systemd sandboxing. Use <code class="ansible-option docutils literal notranslate"><strong><a class="reference internal" href="#ansible-collections-community-beszel-agent-role-parameter-main-agent-docker-host"><span class="std std-ref"><span class="pre">agent_docker_host</span></span></a></strong></code> with a socket proxy instead.</p>
+<p class="ansible-option-line"><strong class="ansible-option-default-bold">Default:</strong> <code class="ansible-option-default docutils literal notranslate"><span class="pre">[]</span></code></p>
+</div></td>
+</tr>
+<tr class="row-even"><td><div class="ansible-option-cell">
+<div class="ansibleOptionAnchor" id="parameter-main--agent_user_name"></div><p class="ansible-option-title" id="ansible-collections-community-beszel-agent-role-parameter-main-agent-user-name"><strong>agent_user_name</strong></p>
+<a class="ansibleOptionLink" href="#parameter-main--agent_user_name" title="Permalink to this option"></a><p class="ansible-option-type-line"><span class="ansible-option-type">string</span></p>
+</div></td>
+<td><div class="ansible-option-cell"><p>Name of the user to create and run the Beszel binary agent as.</p>
+<p class="ansible-option-line"><strong class="ansible-option-default-bold">Default:</strong> <code class="ansible-option-default docutils literal notranslate"><span class="pre">&quot;beszel&quot;</span></code></p>
+</div></td>
+</tr>
+<tr class="row-odd"><td><div class="ansible-option-cell">
+<div class="ansibleOptionAnchor" id="parameter-main--agent_user_uid"></div><p class="ansible-option-title" id="ansible-collections-community-beszel-agent-role-parameter-main-agent-user-uid"><strong>agent_user_uid</strong></p>
+<a class="ansibleOptionLink" href="#parameter-main--agent_user_uid" title="Permalink to this option"></a><p class="ansible-option-type-line"><span class="ansible-option-type">integer</span></p>
+</div></td>
+<td><div class="ansible-option-cell"><p>UID for the agent user. Chosen automatically by the OS if not specified.</p>
+</div></td>
+</tr>
+<tr class="row-even"><td><div class="ansible-option-cell">
+<div class="ansibleOptionAnchor" id="parameter-main--agent_version"></div><p class="ansible-option-title" id="ansible-collections-community-beszel-agent-role-parameter-main-agent-version"><strong>agent_version</strong></p>
+<a class="ansibleOptionLink" href="#parameter-main--agent_version" title="Permalink to this option"></a><p class="ansible-option-type-line"><span class="ansible-option-type">string</span></p>
+</div></td>
+<td><div class="ansible-option-cell"><p>Version of the Beszel binary agent to install.</p>
+<p>Can be a specific version from GitHub (for example, <code class="ansible-value docutils literal notranslate"><span class="pre">v0.9.1</span></code>).</p>
+<p class="ansible-option-line"><strong class="ansible-option-default-bold">Default:</strong> <code class="ansible-option-default docutils literal notranslate"><span class="pre">&quot;latest&quot;</span></code></p>
+</div></td>
+</tr>
+</tbody>
+</table>
+<section id="collection-links">
+<h4>Collection links<a class="headerlink" href="#collection-links" title="Link to this heading"></a></h4>
+<ul class="ansible-links">
+<li><span><a aria-role="button" class="ansible-link reference external" href="https://github.com/ansible-collections/community.beszel/issues" rel="noopener external" target="_blank">Issue Tracker</a></span></li>
+<li><span><a aria-role="button" class="ansible-link reference external" href="https://github.com/ansible-collections/community.beszel" rel="noopener external" target="_blank">Repository (Sources)</a></span></li>
+<li><span><a aria-role="button" class="ansible-link reference external" href="https://github.com/ansible-collections/community.beszel/issues/new/choose" rel="noopener external" target="_blank">Report an issue</a></span></li>
+<li><span><a class="reference internal" href="index.html#communication-for-community-beszel"><span class="std std-ref">Communication</span></a></span></li>
+</ul>
+</section>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          
+
+<footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="universal_token_module.html" class="btn btn-neutral float-left" title="community.beszel.universal_token module – Enable or disable the universal token for the Beszel hub." accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="hub_role.html" class="btn btn-neutral float-right" title="community.beszel.hub role – Install and configure a Beszel hub." accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Ansible contributors.</p>
+  </div>
+
+  
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script><!-- extra footer elements for Ansible beyond RTD Sphinx Theme -->
+
+</body>
+</html>
