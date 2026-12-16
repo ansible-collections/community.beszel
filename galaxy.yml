@@ -17,6 +17,7 @@ tags:
   - linux
   - application
 repository: https://github.com/ansible-collections/community.beszel
+documentation: https://ansible-collections.github.io/community.beszel/
 homepage: https://github.com/ansible-collections/community.beszel
 issues: https://github.com/ansible-collections/community.beszel/issues
 build_ignore:

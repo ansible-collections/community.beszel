@@ -88,6 +88,8 @@ To use the modules in this collection you will need:
 
 ## Using this collection
 
+See the [collection documentation](https://ansible-collections.github.io/community.beszel/) for the module and role reference generated from `main`.
+
 <!--Include some quick examples that cover the most common use cases for your collection content. It can include the following examples of installation and upgrade (change NAMESPACE.COLLECTION_NAME correspondingly):-->
 
 ### Installing the Collection from Ansible Galaxy

@@ -1,0 +1,5 @@
+---
+minor_changes:
+  - Publish generated module and role documentation to the collection's GitHub Pages site
+bugfixes:
+  - community.beszel.hub - Correct environment variable and agent option references in the role documentation

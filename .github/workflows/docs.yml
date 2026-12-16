@@ -1,0 +1,64 @@
+---
+name: Collection Docs
+
+on:
+  pull_request:
+    paths:
+      - "plugins/**"
+      - "roles/**"
+      - "docs/**"
+      - "meta/**"
+      - "galaxy.yml"
+      - "README.md"
+      - ".github/workflows/docs.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "plugins/**"
+      - "roles/**"
+      - "docs/**"
+      - "meta/**"
+      - "galaxy.yml"
+      - "README.md"
+      - ".github/workflows/docs.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-docs:
+    name: Build Ansible Docs
+    uses: ansible-community/github-docs-build/.github/workflows/_shared-docs-build-push.yml@2cb9cd5f166c3257e0d59bf2f0e5eb39a3f24aa5
+    with:
+      collection-name: community.beszel
+      python: "3.15"
+      ansible-ref: stable-2.22
+      init-fail-on-error: true
+      init-lenient: false
+      squash-hierarchy: true
+      init-project: community.beszel
+      init-title: community.beszel documentation
+      init-extra-html-theme-options: |
+        documentation_home_url=https://ansible-collections.github.io/community.beszel/
+
+  publish-docs:
+    name: Publish Ansible Docs
+    needs: build-docs
+    if: >-
+      github.repository == 'ansible-collections/community.beszel' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    uses: ansible-community/github-docs-build/.github/workflows/_shared-docs-build-publish-gh-pages.yml@2cb9cd5f166c3257e0d59bf2f0e5eb39a3f24aa5
+    with:
+      artifact-name: ${{ needs.build-docs.outputs.artifact-name }}
+      base-url: https://ansible-collections.github.io/community.beszel
+      destination-dir: branch/main
+      publish-gh-pages-branch: true
+    secrets:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
