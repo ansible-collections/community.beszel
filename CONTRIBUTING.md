@@ -163,6 +163,14 @@ uv run ansible-lint -v
 
 The [.ansible-lint](.ansible-lint) configuration file is used to configure the `profile` and certain directories to exclude from linting.
 
+## Collection Documentation
+
+The [Collection Docs workflow](.github/workflows/docs.yml) uses reusable workflows from
+[ansible-community/github-docs-build](https://github.com/ansible-community/github-docs-build)
+to generate module and role documentation with `antsibull-docs` and Sphinx.
+Documentation builds are checked on pull requests and published to
+[GitHub Pages](https://ansible-collections.github.io/community.beszel/) when changes merge into `main`.
+
 ## Coding Guidelines
 
 See [Coding Guidelines](AGENTS.md#coding-guidelines).
