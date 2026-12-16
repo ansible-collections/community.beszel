@@ -165,43 +165,11 @@ The [.ansible-lint](.ansible-lint) configuration file is used to configure the `
 
 ## Collection Documentation
 
-The [Collection Docs workflow](.github/workflows/docs.yml) uses the reusable workflows from
+The [Collection Docs workflow](.github/workflows/docs.yml) uses reusable workflows from
 [ansible-community/github-docs-build](https://github.com/ansible-community/github-docs-build)
-to generate the module and role reference with `antsibull-docs` and Sphinx.
-Update module documentation in `plugins/modules/`, role argument specifications in
-`roles/*/meta/argument_specs.yml`, and collection documentation links in `docs/docsite/links.yml`.
-
-Pull requests build the documentation and upload the rendered HTML as a workflow artifact.
-Download that artifact from the workflow run to review the generated pages. Documentation
-warnings and parsing errors fail the build. Forks build documentation without publishing.
-
-Pushes to `main` in `ansible-collections/community.beszel` build and publish the documentation
-to [GitHub Pages](https://ansible-collections.github.io/community.beszel/).
-Maintainers can also select **Run workflow** on `main` to rebuild and publish manually.
-Manual runs on other branches only build the documentation.
-The publisher stores generated files on `gh-pages` under `branch/main/` and deploys that
-branch as a Pages artifact. The root `index.html` redirects visitors to `branch/main/`.
-The reusable publisher serializes deployments using its `pages` concurrency group.
-
-### First-time Pages Setup
-
-A repository administrator must complete these steps before the first publishing run:
-
-1. Create an orphan `gh-pages` branch with a root `index.html` copied from
-   [`docs/gh-pages/index.html`](docs/gh-pages/index.html), and an empty `.nojekyll` file.
-   Push this branch to `ansible-collections/community.beszel`. The reusable publisher
-   expects the branch to exist and preserves these root files when replacing `branch/main/`.
-2. In the upstream repository's **Settings → Pages**, select **GitHub Actions** as the source.
-   The workflow explicitly uploads and deploys the site; it does not rely on a push to
-   `gh-pages` triggering another build.
-3. Ensure repository Actions policies allow the pinned reusable workflows and the
-   publishing job's `contents: write`, `pages: write`, and `id-token: write` permissions.
-   The workflow passes `GITHUB_TOKEN` explicitly as `GH_TOKEN`; no additional secret is needed.
-4. Merge the workflow into `main`, then check the first publishing run. Verify the project
-   URL redirects to the documentation and that module pages, role pages, search, and styles load.
-
-When updating `docs/gh-pages/index.html`, also copy it to the root of `gh-pages`;
-the documentation build does not update the root redirect automatically.
+to generate module and role documentation with `antsibull-docs` and Sphinx.
+Documentation builds are checked on pull requests and published to
+[GitHub Pages](https://ansible-collections.github.io/community.beszel/) when changes merge into `main`.
 
 ## Coding Guidelines
 
