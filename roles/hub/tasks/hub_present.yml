@@ -13,14 +13,24 @@
         arm
       {% endif %}
 
+- name: hub_present | Look up the latest Beszel release
+  # The checksums file has the version in its name, so "latest" is resolved to a tag first.
+  when: hub_version == 'latest'
+  ansible.builtin.uri:
+    url: https://github.com/henrygd/beszel/releases/latest
+    method: HEAD
+    follow_redirects: none
+    status_code: 302
+  register: hub_latest_release
+  check_mode: false
+
 - name: hub_present | Download Beszel hub tarball
+  vars:
+    hub_release_tag: "{{ (hub_latest_release.location | basename) if hub_version == 'latest' else hub_version }}"
+    hub_release_url: https://github.com/henrygd/beszel/releases/download/{{ hub_release_tag }}
   ansible.builtin.get_url:
-    url: |
-      {% if hub_version == 'latest' %}
-        https://github.com/henrygd/beszel/releases/{{ hub_version }}/download/beszel_linux_{{ hub_beszel_architecture | trim }}.tar.gz
-      {% else %}
-        https://github.com/henrygd/beszel/releases/download/{{ hub_version }}/beszel_linux_{{ hub_beszel_architecture | trim }}.tar.gz
-      {% endif %}
+    url: "{{ hub_release_url }}/beszel_linux_{{ hub_beszel_architecture | trim }}.tar.gz"
+    checksum: "sha256:{{ hub_release_url }}/beszel_{{ hub_release_tag | regex_replace('^v', '') }}_checksums.txt"
     dest: /tmp/beszel-hub.tar.gz
     force: true
     mode: u=rw,g=,o=

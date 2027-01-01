@@ -34,6 +34,16 @@
           {{ agent_install_dir }}/beszel-agent is {{ agent_binary.stat.pw_name }}:{{ agent_binary.stat.gr_name }}
           {{ agent_binary.stat.mode }}, expected {{ agent_user_name }}:{{ agent_user_group }} 0755.
 
+    - name: Verify | Get the Beszel binary agent version
+      ansible.builtin.command: "{{ agent_install_dir }}/beszel-agent --version"
+      register: agent_binary_version
+      changed_when: false
+
+    - name: Verify | Assert the pinned Beszel binary agent version is installed
+      ansible.builtin.assert:
+        that: "'0.22.0' in agent_binary_version.stdout"
+        fail_msg: "Expected Beszel binary agent 0.22.0, got {{ agent_binary_version.stdout }}."
+
     # A real second extraction: unarchive skips .tar.gz archives in check mode.
     - name: Verify | Extract the Beszel binary agent tarball again
       ansible.builtin.unarchive:

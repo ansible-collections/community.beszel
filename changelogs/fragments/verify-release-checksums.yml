@@ -1,0 +1,4 @@
+---
+minor_changes:
+  - community.beszel.agent - Verify the downloaded release tarball against the SHA-256 checksums published with the release
+  - community.beszel.hub - Verify the downloaded release tarball against the SHA-256 checksums published with the release

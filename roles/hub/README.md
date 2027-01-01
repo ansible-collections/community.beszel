@@ -14,7 +14,7 @@ State of the Beszel hub installation. Can be either `present` or `absent`.
 hub_version: latest
 ```
 
-Version of the Beszel hub to install. Can be a specific version from GitHub (e.g., `v0.9.1`).
+Version of the Beszel hub to install. Can be a specific version from GitHub (e.g., `v0.9.1`). The download is verified against the SHA-256 checksums published with the release.
 
 ```yaml
 hub_bind_address: 0.0.0.0

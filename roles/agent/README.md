@@ -43,7 +43,7 @@ State of the Beszel binary agent installation. Can be either `present` or `absen
 agent_version: latest
 ```
 
-Version of the Beszel binary agent to install. Can be a specific version from GitHub (e.g., `v0.9.1`).
+Version of the Beszel binary agent to install. Can be a specific version from GitHub (e.g., `v0.9.1`). The download is verified against the SHA-256 checksums published with the release.
 
 ```yaml
 agent_port: 45876

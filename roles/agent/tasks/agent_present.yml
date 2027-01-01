@@ -64,14 +64,24 @@
             arm
           {% endif %}
 
+    - name: agent_present | Look up the latest Beszel release
+      # The checksums file has the version in its name, so "latest" is resolved to a tag first.
+      when: agent_version == 'latest'
+      ansible.builtin.uri:
+        url: https://github.com/henrygd/beszel/releases/latest
+        method: HEAD
+        follow_redirects: none
+        status_code: 302
+      register: agent_latest_release
+      check_mode: false
+
     - name: agent_present | Download Beszel binary agent tarball
+      vars:
+        agent_release_tag: "{{ (agent_latest_release.location | basename) if agent_version == 'latest' else agent_version }}"
+        agent_release_url: https://github.com/henrygd/beszel/releases/download/{{ agent_release_tag }}
       ansible.builtin.get_url:
-        url: |
-          {% if agent_version == 'latest' %}
-            https://github.com/henrygd/beszel/releases/{{ agent_version }}/download/beszel-agent_linux_{{ agent_beszel_architecture | trim }}.tar.gz
-          {% else %}
-            https://github.com/henrygd/beszel/releases/download/{{ agent_version }}/beszel-agent_linux_{{ agent_beszel_architecture | trim }}.tar.gz
-          {% endif %}
+        url: "{{ agent_release_url }}/beszel-agent_linux_{{ agent_beszel_architecture | trim }}.tar.gz"
+        checksum: "sha256:{{ agent_release_url }}/beszel_{{ agent_release_tag | regex_replace('^v', '') }}_checksums.txt"
         dest: /tmp/beszel-agent.tar.gz
         force: true
         mode: u=rw,g=,o=

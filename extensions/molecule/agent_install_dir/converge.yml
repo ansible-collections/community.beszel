@@ -7,6 +7,8 @@
   roles:
     - role: community.beszel.agent
       vars:
+        # Pinned, so both a tag and "latest" (the other scenarios) are covered
+        agent_version: v0.22.0
         agent_install_dir: /opt/beszel-agent
         agent_user_name: beszel-install
         agent_user_group: beszel-install-grp
