@@ -2,3 +2,5 @@
 minor_changes:
   - community.beszel.agent - Verify the downloaded release tarball against the SHA-256 checksums published with the release
   - community.beszel.hub - Verify the downloaded release tarball against the SHA-256 checksums published with the release
+  - community.beszel.agent - Skip the download when the tarball in ``/tmp`` already matches the published checksum, so check mode only reports a change when there is one
+  - community.beszel.hub - Skip the download when the tarball in ``/tmp`` already matches the published checksum, so check mode only reports a change when there is one

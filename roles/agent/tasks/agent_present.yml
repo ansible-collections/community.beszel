@@ -83,7 +83,6 @@
         url: "{{ agent_release_url }}/beszel-agent_linux_{{ agent_beszel_architecture | trim }}.tar.gz"
         checksum: "sha256:{{ agent_release_url }}/beszel_{{ agent_release_tag | regex_replace('^v', '') }}_checksums.txt"
         dest: /tmp/beszel-agent.tar.gz
-        force: true
         mode: u=rw,g=,o=
 
     - name: agent_present | Extract Beszel binary agent tarball

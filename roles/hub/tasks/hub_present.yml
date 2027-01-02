@@ -32,7 +32,6 @@
     url: "{{ hub_release_url }}/beszel_linux_{{ hub_beszel_architecture | trim }}.tar.gz"
     checksum: "sha256:{{ hub_release_url }}/beszel_{{ hub_release_tag | regex_replace('^v', '') }}_checksums.txt"
     dest: /tmp/beszel-hub.tar.gz
-    force: true
     mode: u=rw,g=,o=
 
 - name: hub_present | Extract Beszel hub tarball
