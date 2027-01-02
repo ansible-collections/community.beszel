@@ -21,6 +21,7 @@ argument_specs:
         description:
           - Version of the Beszel hub to install.
           - Can be a specific version from GitHub (for example, V(v0.9.1)).
+          - The download is verified against the SHA-256 checksums published with the release.
 
       hub_bind_address:
         type: str
